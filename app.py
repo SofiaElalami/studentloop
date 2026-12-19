@@ -1,10 +1,6 @@
 
 import streamlit as st
 
-# =====================================
-# STUDENTLOOP
-# =====================================
-
 st.set_page_config(
     page_title="StudentLoop",
     page_icon="S",
@@ -161,11 +157,7 @@ h1, h2, h3, p, label {
     color: #526158 !important;
 }
 
-.stTabs [data-baseweb="tab"] {
-    color: #526158 !important;
-}
-
-.stTabs [aria-selected="true"] {
+.stRadio label {
     color: #263B35 !important;
 }
 
@@ -235,18 +227,12 @@ st.divider()
 
 st.markdown("""
 <div class="hero">
-    <div class="hero-title">
-        New place?<br>
-        <span style="color:#C77C55; font-style:italic;">
-            New stuff?
-        </span><br>
-        No big spending.
-    </div>
-
-    <div class="hero-description">
-        Find what you need. Sell what you don't.
-        Keep the student life going.
-    </div>
+<div class="hero-title">
+New place?<br>
+<span style="color:#C77C55; font-style:italic;">New stuff?</span><br>
+No big spending.
+</div>
+<div class="hero-description">Find what you need. Sell what you don't. Keep the student life going.</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -288,16 +274,14 @@ if page == "Explore":
     category_cols = st.columns(3)
 
     for i, (name, subtitle) in enumerate(category_names):
-
         with category_cols[i % 3]:
-
             st.markdown(
                 f"""
-                <div class="category-card">
-                    <p>{name}</p>
-                    <small>{subtitle}</small>
-                </div>
-                """,
+<div class="category-card">
+<p>{name}</p>
+<small>{subtitle}</small>
+</div>
+""",
                 unsafe_allow_html=True
             )
 
@@ -341,14 +325,11 @@ if page == "Explore":
     if not filtered:
 
         st.markdown("""
-        <div class="empty-box">
-            <h3>No listings just yet</h3>
-            <p>
-                Be the first to list something on StudentLoop.
-                Someone else might need exactly what you no longer use.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+<div class="empty-box">
+<h3>No listings just yet</h3>
+<p>Be the first to list something on StudentLoop. Someone else might need exactly what you no longer use.</p>
+</div>
+""", unsafe_allow_html=True)
 
     else:
 
@@ -391,7 +372,6 @@ if page == "Explore":
                                 product["id"]
                             )
                             st.success("Demo request created!")
-
                         else:
                             st.info("Request already created.")
 
@@ -498,26 +478,26 @@ elif page == "How it works":
     )
 
     st.markdown("""
-    **01 — Find**
+**01 — Find**
 
-    Browse second-hand products from other students.
+Browse second-hand products from other students.
 
-    **02 — Request**
+**02 — Request**
 
-    Send a reservation request for an item.
+Send a reservation request for an item.
 
-    **03 — Confirm**
+**03 — Confirm**
 
-    The seller has 48 hours to accept or reject your request.
+The seller has 48 hours to accept or reject your request.
 
-    **04 — Exchange**
+**04 — Exchange**
 
-    Buyer and seller arrange payment and collection directly.
+Buyer and seller arrange payment and collection directly.
 
-    **05 — Reuse**
+**05 — Reuse**
 
-    Give useful products a second life.
-    """)
+Give useful products a second life.
+""")
 
     st.info(
         "StudentLoop is free to use. Payments are arranged directly "
@@ -536,10 +516,9 @@ elif page == "How it works":
 st.divider()
 
 st.markdown(
-    '<div class="footer">'
-    'STUDENTLOOP · FIND. BUY. LOOP. SURVIVE UNI.'
-    '</div>',
+    '<div class="footer">STUDENTLOOP · FIND. BUY. LOOP. SURVIVE UNI.</div>',
     unsafe_allow_html=True
 )
+
 
 
