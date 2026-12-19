@@ -1,144 +1,158 @@
 
 import streamlit as st
 
-# -----------------------------
-# PAGE SETTINGS
-# -----------------------------
 st.set_page_config(
     page_title="StudentLoop",
-    page_icon="🔁",
+    page_icon="S",
     layout="wide"
 )
 
 # -----------------------------
-# DESIGN
+# PAGE DESIGN
 # -----------------------------
+
 st.markdown("""
 <style>
-    .stApp {
-        background-color: #F7F7F2;
-    }
+.stApp {
+    background-color: #F7F7F2;
+    color: #263B35;
+}
 
-    h1, h2, h3 {
-        color: #263B35;
-    }
+.stApp, .stApp p, .stApp label,
+.stApp h1, .stApp h2, .stApp h3,
+.stApp span, .stApp div,
+[data-testid="stCaptionContainer"] {
+    color: #263B35;
+}
 
-    .main-title {
-        font-size: 46px;
-        font-weight: 750;
-        color: #263B35;
-        margin-bottom: 0;
-    }
+.main-title {
+    font-size: 44px;
+    font-weight: 750;
+    color: #263B35;
+    margin-bottom: 0;
+}
 
-    .tagline {
-        font-size: 19px;
-        color: #718477;
-        margin-top: 5px;
-    }
+.tagline {
+    font-size: 18px;
+    color: #718477 !important;
+    margin-top: 4px;
+}
 
-    .intro {
-        background-color: #E8EEE7;
-        padding: 28px;
-        border-radius: 16px;
-        margin-top: 20px;
-        margin-bottom: 25px;
-    }
+.hero {
+    background-color: #E8EEE7;
+    padding: 35px;
+    border-radius: 16px;
+    margin: 25px 0;
+}
 
-    .product-name {
-        font-size: 19px;
-        font-weight: 650;
-        color: #263B35;
-    }
+.hero h2 {
+    color: #263B35;
+    font-size: 30px;
+}
 
-    .product-price {
-        font-size: 21px;
-        font-weight: 700;
-        color: #526F5B;
-    }
+.hero p {
+    color: #526F5B;
+    font-size: 16px;
+}
 
-    div.stButton > button {
-        background-color: #526F5B;
-        color: white;
-        border-radius: 9px;
-        border: none;
-    }
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    background-color: white !important;
+    color: #263B35 !important;
+    border: 1px solid #D5DDD4 !important;
+}
 
-    div.stButton > button:hover {
-        background-color: #263B35;
-        color: white;
-    }
+.stSelectbox div[data-baseweb="select"] {
+    background-color: white !important;
+    color: #263B35 !important;
+}
+
+.stSelectbox div[data-baseweb="select"] * {
+    color: #263B35 !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: #263B35 !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #526F5B !important;
+}
+
+div.stButton > button,
+div.stFormSubmitButton > button {
+    background-color: #526F5B;
+    color: white !important;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 18px;
+}
+
+div.stButton > button:hover,
+div.stFormSubmitButton > button:hover {
+    background-color: #263B35;
+    color: white !important;
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid #E1E5DD;
+    border-radius: 13px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.product-name {
+    font-size: 19px;
+    font-weight: 650;
+    color: #263B35;
+}
+
+.product-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #526F5B;
+}
+
+.empty-state {
+    background-color: #E8EEE7;
+    padding: 30px;
+    border-radius: 14px;
+    text-align: center;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
+
 # -----------------------------
-# SAMPLE PRODUCTS
+# TEMPORARY SESSION DATA
 # -----------------------------
+
 if "products" not in st.session_state:
-    st.session_state.products = [
-        {
-            "id": 1,
-            "name": "City Bike",
-            "category": "Bikes & Transport",
-            "price": 450,
-            "condition": "Good",
-            "location": "Odense (demo)",
-            "emoji": "🚲"
-        },
-        {
-            "id": 2,
-            "name": "Study Desk",
-            "category": "Bedroom & Furniture",
-            "price": 250,
-            "condition": "Very good",
-            "location": "Aarhus (demo)",
-            "emoji": "🪑"
-        },
-        {
-            "id": 3,
-            "name": "Kitchen Starter Set",
-            "category": "Kitchen",
-            "price": 150,
-            "condition": "Good",
-            "location": "Copenhagen (demo)",
-            "emoji": "🍳"
-        },
-        {
-            "id": 4,
-            "name": "Desk Lamp",
-            "category": "Study Essentials",
-            "price": 75,
-            "condition": "Very good",
-            "location": "Odense (demo)",
-            "emoji": "💡"
-        },
-        {
-            "id": 5,
-            "name": "Single Bed Frame",
-            "category": "Bedroom & Furniture",
-            "price": 300,
-            "condition": "Good",
-            "location": "Aarhus (demo)",
-            "emoji": "🛏️"
-        },
-        {
-            "id": 6,
-            "name": "Textbooks Bundle",
-            "category": "Study Essentials",
-            "price": 100,
-            "condition": "Good",
-            "location": "Copenhagen (demo)",
-            "emoji": "📚"
-        }
-    ]
+    st.session_state.products = []
 
 if "reservations" not in st.session_state:
     st.session_state.reservations = []
 
+
+categories = [
+    "Bikes & Transport",
+    "Bedroom & Furniture",
+    "Kitchen",
+    "Study Essentials",
+    "Everyday Essentials",
+    "Starter Kits & Bundles"
+]
+
+
 # -----------------------------
 # HEADER
 # -----------------------------
+
 st.markdown(
-    '<p class="main-title">StudentLoop 🔁</p>',
+    '<p class="main-title">StudentLoop</p>',
     unsafe_allow_html=True
 )
 
@@ -148,51 +162,47 @@ st.markdown(
 )
 
 st.markdown("""
-<div class="intro">
+<div class="hero">
     <h2>Student life, made easier.</h2>
     <p>
-        Find affordable second-hand essentials from other students.
-        Buy what you need, sell what you no longer use, and keep things in the loop.
+        Buy and sell second-hand essentials with other students.
+        Find what you need, save money and give your items a new life.
     </p>
 </div>
 """, unsafe_allow_html=True)
 
+
 # -----------------------------
 # NAVIGATION
 # -----------------------------
-explore_tab, sell_tab, how_tab = st.tabs(
-    ["🔎 Explore products", "＋ Sell an item", "ℹ️ How it works"]
-)
+
+explore_tab, sell_tab, how_tab = st.tabs([
+    "Explore products",
+    "Sell an item",
+    "How it works"
+])
+
 
 # -----------------------------
 # EXPLORE PRODUCTS
 # -----------------------------
+
 with explore_tab:
 
     st.subheader("Find what you need")
-
-    categories = [
-        "All categories",
-        "Bikes & Transport",
-        "Bedroom & Furniture",
-        "Kitchen",
-        "Study Essentials",
-        "Everyday Essentials",
-        "Starter Kits & Bundles"
-    ]
 
     col1, col2 = st.columns([2, 1])
 
     with col1:
         search = st.text_input(
             "Search products",
-            placeholder="Try bike, desk, lamp..."
+            placeholder="What are you looking for?"
         )
 
     with col2:
         selected_category = st.selectbox(
             "Category",
-            categories
+            ["All categories"] + categories
         )
 
     filtered_products = st.session_state.products
@@ -209,22 +219,35 @@ with explore_tab:
             if p["category"] == selected_category
         ]
 
-    st.write(f"**{len(filtered_products)} products available**")
+    st.write(f"{len(filtered_products)} products available")
 
     if not filtered_products:
-        st.info("No products found. Try another search.")
+
+        st.markdown("""
+        <div class="empty-state">
+            <h3>No listings yet</h3>
+            <p>
+                Be the first to give an item a new life.
+                Publish your first listing on StudentLoop.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
     else:
+
         product_columns = st.columns(3)
 
         for index, product in enumerate(filtered_products):
+
             with product_columns[index % 3]:
+
                 with st.container(border=True):
-                    st.markdown(
-                        f"<div style='font-size:55px; text-align:center;'>"
-                        f"{product['emoji']}</div>",
-                        unsafe_allow_html=True
-                    )
+
+                    if product["image"]:
+                        st.image(
+                            product["image"],
+                            use_container_width=True
+                        )
 
                     st.markdown(
                         f"<p class='product-name'>{product['name']}</p>",
@@ -237,41 +260,41 @@ with explore_tab:
                     )
 
                     st.caption(product["category"])
-                    st.caption(
-                        f"Condition: {product['condition']}"
-                    )
-                    st.caption(product["location"])
+                    st.caption("Condition: " + product["condition"])
+                    st.caption("Location: " + product["location"])
 
                     if st.button(
                         "Request reservation",
                         key=f"reserve_{product['id']}"
                     ):
+
                         if product["id"] not in st.session_state.reservations:
                             st.session_state.reservations.append(
                                 product["id"]
                             )
-                            st.success("Reservation request created!")
+                            st.success("Request created!")
                         else:
-                            st.info("You have already requested this item.")
+                            st.info("Request already created.")
+
 
 # -----------------------------
 # SELL AN ITEM
 # -----------------------------
+
 with sell_tab:
 
-    st.subheader("Give your item a new life")
-    st.write("Have something you no longer need? List it on StudentLoop.")
+    st.subheader("Sell an item")
+    st.write(
+        "Give your unused items a second life by selling them to another student."
+    )
 
     with st.form("sell_form"):
 
-        item_name = st.text_input(
-            "Product name",
-            placeholder="e.g. Office chair"
-        )
+        item_name = st.text_input("Product name")
 
         item_category = st.selectbox(
             "Category",
-            categories[1:]
+            categories
         )
 
         item_price = st.number_input(
@@ -288,39 +311,47 @@ with sell_tab:
 
         item_location = st.text_input(
             "City",
-            placeholder="e.g. Odense"
+            placeholder="Enter your city"
+        )
+
+        item_image = st.file_uploader(
+            "Product photo",
+            type=["jpg", "jpeg", "png", "webp"]
         )
 
         submitted = st.form_submit_button("Publish listing")
 
         if submitted:
-            if item_name.strip() and item_location.strip():
+
+            if item_name.strip() and item_location.strip() and item_image:
 
                 new_product = {
-                    "id": max(
-                        [p["id"] for p in st.session_state.products],
-                        default=0
-                    ) + 1,
+                    "id": len(st.session_state.products) + 1,
                     "name": item_name.strip(),
                     "category": item_category,
                     "price": int(item_price),
                     "condition": item_condition,
                     "location": item_location.strip(),
-                    "emoji": "📦"
+                    "image": item_image.getvalue()
                 }
 
                 st.session_state.products.append(new_product)
-                st.success("Your item has been added to StudentLoop!")
+
+                st.success("Your listing has been created!")
 
             else:
-                st.error("Please enter a product name and city.")
+                st.error(
+                    "Please enter the product name, city and a photo."
+                )
+
 
 # -----------------------------
 # HOW IT WORKS
 # -----------------------------
+
 with how_tab:
 
-    st.subheader("Simple, student-to-student.")
+    st.subheader("How StudentLoop works")
 
     st.markdown("""
     **1. Find an item**
@@ -331,17 +362,17 @@ with how_tab:
 
     Send a reservation request to the seller.
 
-    **3. Wait for the seller**
+    **3. Wait for confirmation**
 
-    The seller has 48 hours to accept or reject your request.
+    The seller has 48 hours to accept or reject the request.
 
     **4. Meet and exchange**
 
-    If accepted, the buyer and seller arrange payment and collection directly.
+    If accepted, buyer and seller arrange payment and collection directly.
 
-    **5. Keep it in the loop**
+    **5. Give items a second life**
 
-    Give your items a second life instead of throwing them away.
+    Keep useful products in circulation instead of throwing them away.
     """)
 
     st.info(
@@ -350,13 +381,14 @@ with how_tab:
     )
 
     st.caption(
-        "University email verification is planned for the platform. "
-        "It is not active in this prototype."
+        "University email verification is planned but not yet active."
     )
+
 
 # -----------------------------
 # FOOTER
 # -----------------------------
+
 st.divider()
 
 st.markdown(
@@ -366,6 +398,5 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.caption(
-    "Prototype version – sample listings are for demonstration only."
-)
+st.caption("StudentLoop prototype")
+
