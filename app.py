@@ -1,58 +1,135 @@
 
 import streamlit as st
 
+# =====================================
+# STUDENTLOOP
+# =====================================
+
 st.set_page_config(
     page_title="StudentLoop",
     page_icon="S",
     layout="wide"
 )
 
-# -----------------------------
-# PAGE DESIGN
-# -----------------------------
+# =====================================
+# DESIGN
+# =====================================
 
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
 .stApp {
-    background-color: #F7F7F2;
+    background-color: #F7F6F2;
+    color: #263B35;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.block-container {
+    max-width: 1250px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+h1, h2, h3, p, label {
+    color: #263B35;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.brand {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
     color: #263B35;
 }
 
-.stApp, .stApp p, .stApp label,
-.stApp h1, .stApp h2, .stApp h3,
-.stApp span, .stApp div,
-[data-testid="stCaptionContainer"] {
-    color: #263B35;
-}
-
-.main-title {
-    font-size: 44px;
-    font-weight: 750;
-    color: #263B35;
-    margin-bottom: 0;
+.brand-dot {
+    color: #C77C55;
 }
 
 .tagline {
-    font-size: 18px;
-    color: #718477 !important;
-    margin-top: 4px;
+    color: #718078;
+    font-size: 14px;
 }
 
 .hero {
-    background-color: #E8EEE7;
-    padding: 35px;
-    border-radius: 16px;
-    margin: 25px 0;
+    background: #E8EBE4;
+    border-radius: 20px;
+    padding: 48px;
+    margin: 30px 0;
 }
 
-.hero h2 {
+.hero-title {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -2px;
     color: #263B35;
-    font-size: 30px;
 }
 
-.hero p {
-    color: #526F5B;
+.hero-description {
     font-size: 16px;
+    line-height: 1.7;
+    color: #65756B;
+    margin-top: 20px;
+}
+
+.section-title {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    color: #263B35;
+    margin-bottom: 15px;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #E8E8E1;
+    border-radius: 13px;
+    padding: 20px;
+    min-height: 90px;
+    margin-bottom: 12px;
+}
+
+.category-card p {
+    color: #263B35;
+    font-weight: 700;
+    font-size: 16px;
+    margin: 0;
+}
+
+.category-card small {
+    color: #879188;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #263B35;
+}
+
+.product-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #526F5B;
+}
+
+.empty-box {
+    background: white;
+    border: 1px dashed #C9D0C7;
+    border-radius: 15px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.empty-box h3 {
+    color: #263B35;
+}
+
+.empty-box p {
+    color: #78857C;
 }
 
 .stTextInput input,
@@ -60,82 +137,74 @@ st.markdown("""
 .stTextArea textarea {
     background-color: white !important;
     color: #263B35 !important;
-    border: 1px solid #D5DDD4 !important;
+    border: 1px solid #DADFD7 !important;
+    border-radius: 9px !important;
+}
+
+.stTextInput input::placeholder {
+    color: #929C93 !important;
+    opacity: 1 !important;
 }
 
 .stSelectbox div[data-baseweb="select"] {
     background-color: white !important;
-    color: #263B35 !important;
 }
 
 .stSelectbox div[data-baseweb="select"] * {
     color: #263B35 !important;
 }
 
+.stTextInput label,
+.stSelectbox label,
+.stNumberInput label,
+.stFileUploader label {
+    color: #526158 !important;
+}
+
 .stTabs [data-baseweb="tab"] {
-    color: #263B35 !important;
+    color: #526158 !important;
 }
 
 .stTabs [aria-selected="true"] {
-    color: #526F5B !important;
+    color: #263B35 !important;
 }
 
 div.stButton > button,
 div.stFormSubmitButton > button {
-    background-color: #526F5B;
+    background: #263B35;
     color: white !important;
-    border: none;
+    border: 1px solid #263B35;
     border-radius: 9px;
-    padding: 10px 18px;
+    font-weight: 600;
+    min-height: 42px;
 }
 
 div.stButton > button:hover,
 div.stFormSubmitButton > button:hover {
-    background-color: #263B35;
+    background: #526F5B;
+    border-color: #526F5B;
     color: white !important;
 }
 
-.product-card {
-    background-color: white;
-    border: 1px solid #E1E5DD;
-    border-radius: 13px;
-    padding: 18px;
-    margin-bottom: 15px;
-}
-
-.product-name {
-    font-size: 19px;
-    font-weight: 650;
-    color: #263B35;
-}
-
-.product-price {
-    font-size: 20px;
-    font-weight: 700;
-    color: #526F5B;
-}
-
-.empty-state {
-    background-color: #E8EEE7;
-    padding: 30px;
-    border-radius: 14px;
+.footer {
+    color: #879188;
+    font-size: 12px;
     text-align: center;
+    padding-top: 20px;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
 
-# -----------------------------
-# TEMPORARY SESSION DATA
-# -----------------------------
+# =====================================
+# SESSION DATA
+# =====================================
 
 if "products" not in st.session_state:
     st.session_state.products = []
 
 if "reservations" not in st.session_state:
     st.session_state.reservations = []
-
 
 categories = [
     "Bikes & Transport",
@@ -147,192 +216,260 @@ categories = [
 ]
 
 
-# -----------------------------
+# =====================================
 # HEADER
-# -----------------------------
+# =====================================
 
 st.markdown(
-    '<p class="main-title">StudentLoop</p>',
+    '<div class="brand">StudentLoop<span class="brand-dot">.</span></div>'
+    '<div class="tagline">Find. Buy. Loop. Survive uni.</div>',
     unsafe_allow_html=True
 )
 
-st.markdown(
-    '<p class="tagline">Find. Buy. Loop. Survive uni.</p>',
-    unsafe_allow_html=True
-)
+st.divider()
+
+
+# =====================================
+# HERO
+# =====================================
 
 st.markdown("""
 <div class="hero">
-    <h2>Student life, made easier.</h2>
-    <p>
-        Buy and sell second-hand essentials with other students.
-        Find what you need, save money and give your items a new life.
-    </p>
+    <div class="hero-title">
+        New place?<br>
+        <span style="color:#C77C55; font-style:italic;">
+            New stuff?
+        </span><br>
+        No big spending.
+    </div>
+
+    <div class="hero-description">
+        Find what you need. Sell what you don't.
+        Keep the student life going.
+    </div>
 </div>
 """, unsafe_allow_html=True)
 
 
-# -----------------------------
+# =====================================
 # NAVIGATION
-# -----------------------------
+# =====================================
 
-explore_tab, sell_tab, how_tab = st.tabs([
-    "Explore products",
-    "Sell an item",
-    "How it works"
-])
+page = st.radio(
+    "Navigation",
+    ["Explore", "Sell an item", "How it works"],
+    horizontal=True,
+    label_visibility="collapsed"
+)
+
+st.divider()
 
 
-# -----------------------------
-# EXPLORE PRODUCTS
-# -----------------------------
+# =====================================
+# EXPLORE PAGE
+# =====================================
 
-with explore_tab:
+if page == "Explore":
 
-    st.subheader("Find what you need")
+    st.markdown(
+        '<div class="section-title">Explore categories</div>',
+        unsafe_allow_html=True
+    )
 
-    col1, col2 = st.columns([2, 1])
+    category_names = [
+        ("Bikes & Transport", "GET AROUND"),
+        ("Bedroom & Furniture", "MAKE IT HOME"),
+        ("Kitchen", "COOK & EAT"),
+        ("Study Essentials", "STUDY SMART"),
+        ("Everyday Essentials", "DAILY LIFE"),
+        ("Starter Kits & Bundles", "READY TO GO")
+    ]
 
-    with col1:
+    category_cols = st.columns(3)
+
+    for i, (name, subtitle) in enumerate(category_names):
+
+        with category_cols[i % 3]:
+
+            st.markdown(
+                f"""
+                <div class="category-card">
+                    <p>{name}</p>
+                    <small>{subtitle}</small>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+    st.write("")
+
+    st.markdown(
+        '<div class="section-title">Find your next essential</div>',
+        unsafe_allow_html=True
+    )
+
+    search_col, category_col = st.columns([2, 1])
+
+    with search_col:
         search = st.text_input(
             "Search products",
-            placeholder="What are you looking for?"
+            placeholder="Search bikes, furniture, books..."
         )
 
-    with col2:
+    with category_col:
         selected_category = st.selectbox(
-            "Category",
+            "Filter by category",
             ["All categories"] + categories
         )
 
-    filtered_products = st.session_state.products
+    filtered = st.session_state.products
 
     if search:
-        filtered_products = [
-            p for p in filtered_products
+        filtered = [
+            p for p in filtered
             if search.lower() in p["name"].lower()
         ]
 
     if selected_category != "All categories":
-        filtered_products = [
-            p for p in filtered_products
+        filtered = [
+            p for p in filtered
             if p["category"] == selected_category
         ]
 
-    st.write(f"{len(filtered_products)} products available")
+    st.caption(f"{len(filtered)} listings available")
 
-    if not filtered_products:
+    if not filtered:
 
         st.markdown("""
-        <div class="empty-state">
-            <h3>No listings yet</h3>
+        <div class="empty-box">
+            <h3>No listings just yet</h3>
             <p>
-                Be the first to give an item a new life.
-                Publish your first listing on StudentLoop.
+                Be the first to list something on StudentLoop.
+                Someone else might need exactly what you no longer use.
             </p>
         </div>
         """, unsafe_allow_html=True)
 
     else:
 
-        product_columns = st.columns(3)
+        cols = st.columns(3)
 
-        for index, product in enumerate(filtered_products):
+        for i, product in enumerate(filtered):
 
-            with product_columns[index % 3]:
+            with cols[i % 3]:
 
                 with st.container(border=True):
 
-                    if product["image"]:
-                        st.image(
-                            product["image"],
-                            use_container_width=True
-                        )
+                    st.image(
+                        product["image"],
+                        use_container_width=True
+                    )
 
                     st.markdown(
-                        f"<p class='product-name'>{product['name']}</p>",
+                        f"<div class='product-name'>{product['name']}</div>",
                         unsafe_allow_html=True
                     )
 
                     st.markdown(
-                        f"<p class='product-price'>{product['price']} DKK</p>",
+                        f"<div class='product-price'>{product['price']} DKK</div>",
                         unsafe_allow_html=True
                     )
 
                     st.caption(product["category"])
-                    st.caption("Condition: " + product["condition"])
-                    st.caption("Location: " + product["location"])
+                    st.caption(
+                        f"{product['condition']} · {product['location']}"
+                    )
 
                     if st.button(
                         "Request reservation",
-                        key=f"reserve_{product['id']}"
+                        key=f"reserve_{product['id']}",
+                        use_container_width=True
                     ):
 
                         if product["id"] not in st.session_state.reservations:
                             st.session_state.reservations.append(
                                 product["id"]
                             )
-                            st.success("Request created!")
+                            st.success("Demo request created!")
+
                         else:
                             st.info("Request already created.")
 
 
-# -----------------------------
+# =====================================
 # SELL AN ITEM
-# -----------------------------
+# =====================================
 
-with sell_tab:
+elif page == "Sell an item":
 
-    st.subheader("Sell an item")
-    st.write(
-        "Give your unused items a second life by selling them to another student."
+    st.markdown(
+        '<div class="section-title">List something for sale</div>',
+        unsafe_allow_html=True
     )
 
-    with st.form("sell_form"):
+    st.write(
+        "Give your unused items a second life. "
+        "Add the details below to create your listing."
+    )
 
-        item_name = st.text_input("Product name")
+    with st.form("listing_form"):
 
-        item_category = st.selectbox(
+        name = st.text_input(
+            "Product name",
+            placeholder="e.g. White study desk"
+        )
+
+        category = st.selectbox(
             "Category",
             categories
         )
 
-        item_price = st.number_input(
-            "Price (DKK)",
-            min_value=1,
-            max_value=10000,
-            value=100
-        )
+        col1, col2 = st.columns(2)
 
-        item_condition = st.selectbox(
-            "Condition",
-            ["New", "Very good", "Good", "Used"]
-        )
+        with col1:
+            price = st.number_input(
+                "Price (DKK)",
+                min_value=1,
+                max_value=10000,
+                value=100
+            )
 
-        item_location = st.text_input(
+        with col2:
+            condition = st.selectbox(
+                "Condition",
+                ["New", "Very good", "Good", "Used"]
+            )
+
+        location = st.text_input(
             "City",
             placeholder="Enter your city"
         )
 
-        item_image = st.file_uploader(
-            "Product photo",
+        image = st.file_uploader(
+            "Upload product photo",
             type=["jpg", "jpeg", "png", "webp"]
         )
 
-        submitted = st.form_submit_button("Publish listing")
+        submit = st.form_submit_button(
+            "Publish listing",
+            use_container_width=True
+        )
 
-        if submitted:
+        if submit:
 
-            if item_name.strip() and item_location.strip() and item_image:
+            if name.strip() and location.strip() and image:
 
                 new_product = {
-                    "id": len(st.session_state.products) + 1,
-                    "name": item_name.strip(),
-                    "category": item_category,
-                    "price": int(item_price),
-                    "condition": item_condition,
-                    "location": item_location.strip(),
-                    "image": item_image.getvalue()
+                    "id": max(
+                        [p["id"] for p in st.session_state.products],
+                        default=0
+                    ) + 1,
+                    "name": name.strip(),
+                    "category": category,
+                    "price": int(price),
+                    "condition": condition,
+                    "location": location.strip(),
+                    "image": image.getvalue()
                 }
 
                 st.session_state.products.append(new_product)
@@ -341,38 +478,45 @@ with sell_tab:
 
             else:
                 st.error(
-                    "Please enter the product name, city and a photo."
+                    "Please complete the name, city and product photo."
                 )
 
 
-# -----------------------------
+# =====================================
 # HOW IT WORKS
-# -----------------------------
+# =====================================
 
-with how_tab:
+elif page == "How it works":
 
-    st.subheader("How StudentLoop works")
+    st.markdown(
+        '<div class="section-title">How StudentLoop works</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        "A simple way for students to buy and sell essentials."
+    )
 
     st.markdown("""
-    **1. Find an item**
+    **01 — Find**
 
-    Explore products and discover affordable essentials from other students.
+    Browse second-hand products from other students.
 
-    **2. Request a reservation**
+    **02 — Request**
 
-    Send a reservation request to the seller.
+    Send a reservation request for an item.
 
-    **3. Wait for confirmation**
+    **03 — Confirm**
 
-    The seller has 48 hours to accept or reject the request.
+    The seller has 48 hours to accept or reject your request.
 
-    **4. Meet and exchange**
+    **04 — Exchange**
 
-    If accepted, buyer and seller arrange payment and collection directly.
+    Buyer and seller arrange payment and collection directly.
 
-    **5. Give items a second life**
+    **05 — Reuse**
 
-    Keep useful products in circulation instead of throwing them away.
+    Give useful products a second life.
     """)
 
     st.info(
@@ -381,22 +525,21 @@ with how_tab:
     )
 
     st.caption(
-        "University email verification is planned but not yet active."
+        "University email verification is planned for a future version."
     )
 
 
-# -----------------------------
+# =====================================
 # FOOTER
-# -----------------------------
+# =====================================
 
 st.divider()
 
 st.markdown(
-    "<p style='text-align:center; color:#718477;'>"
-    "StudentLoop · Find. Buy. Loop. Survive uni."
-    "</p>",
+    '<div class="footer">'
+    'STUDENTLOOP · FIND. BUY. LOOP. SURVIVE UNI.'
+    '</div>',
     unsafe_allow_html=True
 )
 
-st.caption("StudentLoop prototype")
 
